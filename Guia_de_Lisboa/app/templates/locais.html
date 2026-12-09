@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Locais a Visitar - Guia de Lisboa{% endblock %}
+{% block content %}
+<h2>Locais a Visitar</h2>
+<section class="panel">
+    <h3>Adicionar Novo Local</h3>
+    <form method="POST">
+        <label>Nome:<input type="text" name="nome" required></label>
+        <label>Zona:<input type="text" name="zona" required></label>
+        <label>Descrição:<input type="text" name="descricao" required></label>
+        <button type="submit">Guardar Local</button>
+    </form>
+</section>
+<h3>Lista de Locais na Base de Dados</h3>
+<div class="table-wrap"><table>
+    <thead><tr><th>Nome</th><th>Zona</th><th>Descrição</th><th>Ações</th></tr></thead>
+    <tbody>
+    {% for l in locais %}
+    <tr><td>{{ l.nome }}</td><td>{{ l.zona }}</td><td>{{ l.descricao }}</td><td class="actions">
+        <a class="button small" href="{{ url_for('editar_local', id=l.id) }}">Editar</a>
+        <form class="inline" action="{{ url_for('apagar_local', id=l.id) }}" method="POST"><button class="danger small" type="submit">Apagar</button></form>
+    </td></tr>
+    {% else %}<tr><td colspan="4">Ainda não existem locais registados.</td></tr>{% endfor %}
+    </tbody>
+</table></div>
+{% endblock %}

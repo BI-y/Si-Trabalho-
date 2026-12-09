@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Editar Restaurante - Guia de Lisboa{% endblock %}
+{% block content %}
+<h2>Editar Restaurante</h2>
+<section class="panel"><form method="POST">
+    <label>Nome:<input type="text" name="nome" value="{{ restaurante.nome }}" required></label>
+    <label>Zona:<input type="text" name="zona" value="{{ restaurante.zona }}" required></label>
+    <label>Especialidade:<input type="text" name="especialidade" value="{{ restaurante.especialidade }}" required></label>
+    <label>Gama de Preço:<select name="preco" required>
+        <option value="Barato" {% if restaurante.preco == 'Barato' %}selected{% endif %}>Barato</option>
+        <option value="Médio" {% if restaurante.preco == 'Médio' %}selected{% endif %}>Médio</option>
+        <option value="Caro" {% if restaurante.preco == 'Caro' %}selected{% endif %}>Caro</option>
+    </select></label>
+    <button type="submit">Guardar Alterações</button>
+    <a class="button secondary" href="{{ url_for('restaurantes') }}">Cancelar</a>
+</form></section>
+{% endblock %}

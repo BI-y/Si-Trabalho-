@@ -1,0 +1,27 @@
+GUIA DE LISBOA - FLASK E BASE DE DADOS
+
+1. Extrai a pasta do projeto.
+2. Abre a pasta no Visual Studio Code.
+3. No terminal, instala as bibliotecas:
+   pip install -r requirements.txt
+4. Inicia o servidor:
+   python run.py
+5. Abre no navegador:
+   http://127.0.0.1:5000
+
+Páginas:
+- /                 Página inicial
+- /locais           Adicionar, listar, editar e apagar locais
+- /gastronomia      Consultar restaurantes registados
+- /restaurantes     Adicionar, listar, editar e apagar restaurantes
+
+A base de dados SQLite (database.db) é criada automaticamente na primeira execução.
+Para o GitHub, cria um novo repositório e executa:
+   git init
+   git add .
+   git commit -m "Projeto Guia de Lisboa com Flask e base de dados"
+   git branch -M main
+   git remote add origin URL_DO_TEU_REPOSITORIO
+   git push -u origin main
+
+Nota: O enunciado não especifica os campos da tabela de locais. Foi criada uma versão simples com Nome, Zona e Descrição para cumprir a indicação de repetir o processo de gestão dos locais.

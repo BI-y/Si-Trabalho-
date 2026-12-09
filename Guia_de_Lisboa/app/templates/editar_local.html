@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Editar Local - Guia de Lisboa{% endblock %}
+{% block content %}
+<h2>Editar Local</h2>
+<section class="panel"><form method="POST">
+    <label>Nome:<input type="text" name="nome" value="{{ local.nome }}" required></label>
+    <label>Zona:<input type="text" name="zona" value="{{ local.zona }}" required></label>
+    <label>Descrição:<input type="text" name="descricao" value="{{ local.descricao }}" required></label>
+    <button type="submit">Guardar Alterações</button>
+    <a class="button secondary" href="{{ url_for('locais') }}">Cancelar</a>
+</form></section>
+{% endblock %}

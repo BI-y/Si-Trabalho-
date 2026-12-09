@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Restaurantes - Guia de Lisboa{% endblock %}
+{% block content %}
+<h2>Gestão de Restaurantes</h2>
+<section class="panel">
+    <h3>Adicionar Novo Restaurante</h3>
+    <form method="POST">
+        <label>Nome:<input type="text" name="nome" required></label>
+        <label>Zona:<input type="text" name="zona" required></label>
+        <label>Especialidade:<input type="text" name="especialidade" required></label>
+        <label>Gama de Preço:<select name="preco" required><option value="Barato">Barato</option><option value="Médio">Médio</option><option value="Caro">Caro</option></select></label>
+        <button type="submit">Guardar Restaurante</button>
+    </form>
+</section>
+<h3>Lista de Restaurantes na Base de Dados</h3>
+<div class="table-wrap"><table>
+    <thead><tr><th>Nome</th><th>Zona</th><th>Especialidade</th><th>Gama de Preço</th><th>Ações</th></tr></thead>
+    <tbody>
+    {% for r in restaurantes %}
+    <tr><td>{{ r.nome }}</td><td>{{ r.zona }}</td><td>{{ r.especialidade }}</td><td>{{ r.preco }}</td><td class="actions">
+        <a class="button small" href="{{ url_for('editar_restaurante', id=r.id) }}">Editar</a>
+        <form class="inline" action="{{ url_for('apagar_restaurante', id=r.id) }}" method="POST"><button class="danger small" type="submit">Apagar</button></form>
+    </td></tr>
+    {% else %}<tr><td colspan="5">Ainda não existem restaurantes registados.</td></tr>{% endfor %}
+    </tbody>
+</table></div>
+{% endblock %}

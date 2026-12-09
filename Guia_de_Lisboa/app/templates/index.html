@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Início - Guia de Lisboa{% endblock %}
+{% block content %}
+<section class="hero">
+    <h2>Descobre Lisboa</h2>
+    <p>Explora alguns dos locais mais conhecidos da cidade e conhece a sua gastronomia.</p>
+</section>
+<section class="cards">
+    <article class="card"><h3>Locais a Visitar</h3><p>Consulta e gere os locais turísticos de Lisboa.</p><a class="button" href="{{ url_for('locais') }}">Ver locais</a></article>
+    <article class="card"><h3>Gastronomia</h3><p>Descobre restaurantes e especialidades.</p><a class="button" href="{{ url_for('gastronomia') }}">Ver gastronomia</a></article>
+</section>
+{% endblock %}

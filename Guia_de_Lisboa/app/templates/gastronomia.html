@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Gastronomia Típica - Guia de Lisboa{% endblock %}
+{% block content %}
+<h2>Gastronomia Típica</h2>
+<p>Consulta os restaurantes registados na base de dados e as respetivas especialidades.</p>
+<h3>Guia de Restaurantes</h3>
+<div class="table-wrap"><table>
+    <thead><tr><th>Nome</th><th>Zona</th><th>Especialidade</th><th>Gama de Preço</th></tr></thead>
+    <tbody>
+    {% for r in restaurantes %}
+    <tr><td>{{ r.nome }}</td><td>{{ r.zona }}</td><td>{{ r.especialidade }}</td><td>{{ r.preco }}</td></tr>
+    {% else %}<tr><td colspan="4">Ainda não existem restaurantes registados. Adiciona restaurantes na página de gestão.</td></tr>{% endfor %}
+    </tbody>
+</table></div>
+<a class="button" href="{{ url_for('restaurantes') }}">Gerir Restaurantes</a>
+{% endblock %}
